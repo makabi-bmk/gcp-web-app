@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="send()">テスト</button>
+<button onclick="submitData()">データ送信</button>
+
+<script>
+
+const serverurl = "http://127.0.0.1:5000";
+
+function send() {
+    fetch(`${serverurl}/hello`)
+        .then(res => res.json())
+        .then(data => alert(data.message));
+}
+
+function submitData() {
+    fetch(`${serverurl}/call`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ user_name: "Alice" })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.body));
+}
+</script>
+
+</body>
+</html>
